@@ -1,5 +1,11 @@
 # wfc-brun71 roadmap
 
+**Planning update (2026-12-03):** The proposed
+[completion plan](COMPLETION-PLAN.md) controls the next milestones and
+increments. The older tracks and checklists below are historical context;
+verify their version and status claims against current evidence.
+
+
 Library: **BRUN71**, the WFC clone of the BASIC PDS 7.1 text-mode runtime,
 then of the PDS 7.1 User Interface Toolbox. Current version **0.7.1**,
 targeting **BRUN71.EXE 7.1 (Microsoft BASIC Professional Development System

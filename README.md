@@ -1,5 +1,17 @@
 # wfc-brun71
 
+
+## Current compatibility status
+
+Version 0.7.1. Text screen, input, keyboard, printing, sound and WFC text-mode
+forms have implementations. The compatibility record says no rule has been
+checked against BRUN71 under DOS. Graphics and the PDS UI Toolbox are later
+scope; this track is outside WFC VB6 1.0.
+
+See the [completion plan](COMPLETION-PLAN.md) for milestones, increments,
+evidence and exit criteria. The plan is proposed; unchecked work and
+reference behavior are not yet verified.
+
 The BASIC PDS 7.1 text-mode runtime for WFC: a clone of what `BRUN71.EXE`
 gives a QuickBASIC or Microsoft BASIC Professional Development System 7.1
 program on a PC text screen, running in a Windows console.
