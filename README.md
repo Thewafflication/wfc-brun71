@@ -9,8 +9,9 @@ checked against BRUN71 under DOS. Graphics and the PDS UI Toolbox are later
 scope; this track is outside WFC VB6 1.0.
 
 See the [completion plan](COMPLETION-PLAN.md) for milestones, increments,
-evidence and exit criteria. The plan is proposed; unchecked work and
-reference behavior are not yet verified.
+evidence and exit criteria; the [M1 evidence inventory](M1-EVIDENCE.md)
+records current requirements, tests and open baseline questions. The plan is
+proposed; unchecked work and reference behavior are not yet verified.
 
 The BASIC PDS 7.1 text-mode runtime for WFC: a clone of what `BRUN71.EXE`
 gives a QuickBASIC or Microsoft BASIC Professional Development System 7.1
