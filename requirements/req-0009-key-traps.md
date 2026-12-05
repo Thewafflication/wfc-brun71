@@ -13,7 +13,9 @@ in `COMPATIBILITY.md`)
   defines a key by its scan code (US layout): flags 0 the key alone, 1-3
   with Shift, 4 with Ctrl, 8 with Alt, 128 an extended key; 32 (Num Lock)
   and 64 (Caps Lock) are ignored. A text that is not two characters raises
-  error 5.
+  error 5. Unshifted and shifted US punctuation use the scan codes in the
+  KEY (Event Trapping) table in the
+  [Microsoft BASIC 7.1 Language Reference](https://www.pcjs.org/documents/books/mspl13/basic/b7lang/).
 - **ON KEY(n) GOSUB label** sets the handler of key n; `GOSUB 0` removes it.
 - **KEY(n) ON** traps the key: from then on the key is taken from the
   keyboard before `INKEY$`, `INPUT` or `SLEEP` see it, and its handler runs

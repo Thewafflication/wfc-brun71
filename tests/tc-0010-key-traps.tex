@@ -31,8 +31,9 @@ program with a 60 second timeout.}
 layout for the scan codes.}
 
 \def\TCInputData{Key numbers 0, 1, 11, 14, 15, 25, 26, 29, 30, 31, 32; the
-keys F1, F10, F12, Up, letters, Ctrl+A, Alt+C and Ins; definitions with the
-flags 0, 1, 4, 8 and 64+128.}
+keys F1, F10, F12, Up, letters, Ctrl+A, Alt+C and Ins; US punctuation scan
+codes 26, 27, 39--41, 43 and 51--53 with and without Shift; definitions with
+the flags 0, 1, 4, 8 and 64+128.}
 \def\TCInitialState{Every trap off, with no handler.}
 
 \def\TCProcedure{\begin{enumerate}
@@ -42,6 +43,8 @@ flags 0, 1, 4, 8 and 64+128.}
   \item Check which keys are taken and which events fire, in order, through
     ON, STOP, OFF and a handler's begin and end.
   \item Check the user-defined keys against the keys they describe.
+  \item For each punctuation key, check that a definition with or without
+    Shift takes the corresponding character and leaves the other one alone.
 \end{enumerate}}
 \def\TCExpectedResult{The program exits with status 0 and prints
 \texttt{key traps: ok}; no \texttt{FAIL} line is written.}

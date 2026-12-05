@@ -109,6 +109,33 @@ void user_keys() {
     CHECK(!traps.take(Key{'c', 0}));
 }
 
+void punctuation() {
+    constexpr struct {
+        int scan;
+        Key plain;
+        Key shifted;
+    } cases[] = {
+        {26, {'[', 0}, {'{', 0}}, {27, {']', 0}, {'}', 0}},
+        {39, {';', 0}, {':', 0}}, {40, {'\'', 0}, {'"', 0}},
+        {41, {'`', 0}, {'~', 0}}, {43, {'\\', 0}, {'|', 0}},
+        {51, {',', 0}, {'<', 0}}, {52, {'.', 0}, {'>', 0}},
+        {53, {'/', 0}, {'?', 0}},
+    };
+    KeyTraps traps;
+    traps.handler(15, true);
+    traps.set(15, TrapState::on);
+    for (const auto& entry : cases) {
+        traps.define(15, code(0, entry.scan));
+        CHECK(!traps.take(entry.shifted));
+        CHECK(traps.take(entry.plain));
+        CHECK(traps.next() == 15);
+        traps.define(15, code(1, entry.scan));
+        CHECK(!traps.take(entry.plain));
+        CHECK(traps.take(entry.shifted));
+        CHECK(traps.next() == 15);
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -116,5 +143,6 @@ int main() {
     events();
     stopping();
     user_keys();
+    punctuation();
     return wfc::brun71::test::finish("key traps");
 }

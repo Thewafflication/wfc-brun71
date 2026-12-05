@@ -6,8 +6,9 @@
 Version 0.7.1. Text screen, input, keyboard, printing, sound and WFC text-mode
 forms have implementations. The input editor now supports navigation,
 insert and overwrite, deletion, and tabbing using the BASIC 7.1 manual.
-The DOS reference comparison remains open. Graphics and the PDS UI Toolbox are later
-scope; this track is outside WFC VB6 1.0.
+User-defined `KEY` traps cover US punctuation with and without Shift.
+The DOS reference comparison remains open. Graphics and the PDS UI Toolbox
+are later scope; this track is outside WFC VB6 1.0.
 
 See the [completion plan](COMPLETION-PLAN.md) for milestones, increments,
 evidence and exit criteria; the [M1 evidence inventory](M1-EVIDENCE.md)

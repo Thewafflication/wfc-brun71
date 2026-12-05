@@ -69,7 +69,7 @@ manuals do not say.
 | A trap with `KEY(n) ON` but no `ON KEY(n) GOSUB` leaves the key to the program | assumed |
 | `WRITE` writes numbers without the 0 before the point (`.25`) | documented |
 | A trapped key ends `SLEEP` | documented |
-| User-defined trap keys are matched by the character their scan code types on a US keyboard (letters, digits, Space, Enter, Esc, Tab, Backspace); Alt and extended keys by the scan code | assumed (BRUN71 reads the scan code from the keyboard) |
+| User-defined trap keys are matched by the character their scan code types on a US keyboard (letters, digits, punctuation, Space, Enter, Esc, Tab, Backspace); Alt and extended keys by the scan code | documented US scan-code table; character matching is a host assumption pending a DOS probe |
 | The soft-key line: 8 columns a key, the number in normal video, 6 characters (5 for key 10) in reverse video; keys 11 and 12 are not shown | assumed |
 | `PRINT USING` with a format that has no field is error 5; a string in a numeric field, or a number in a string field, error 13 | documented |
 
