@@ -2,8 +2,11 @@
 
 **Content type:** Project requirement
 
-**Status:** Proposed (no BRUN71 reference probe; the assumed rules are listed
-in `COMPATIBILITY.md`)
+**Status:** Proposed (documented editing keys, with DOS runtime comparison
+pending).
+
+**Source:** Microsoft BASIC 7.1 Language Reference, INPUT statement.
+[Archived manual](https://www.pcjs.org/documents/books/mspl13/basic/b7lang/)
 
 ## Statement
 
@@ -14,9 +17,14 @@ in `COMPATIBILITY.md`)
   prompt followed by a semicolon and when there is no prompt. `LINE INPUT`
   adds nothing.
 - **Line editor.** The characters typed (codes 32 and up, at most 255) show
-  at the cursor, wrapping and scrolling as `PRINT` does; Backspace erases the
-  last one, also across a wrapped line; Esc erases the whole line; Enter ends
-  it. Other keys do nothing.
+  at the cursor, wrapping and scrolling as `PRINT` does. Left and Right
+  move within the input, Home and End jump to its edges, and Ctrl+Left and
+  Ctrl+Right move by word. Insert toggles between inserting and overwriting.
+  Delete removes the character at the cursor. Backspace removes the preceding
+  character, or the first character when the cursor is at the start.
+  Ctrl+End clears the rest of the line, Esc clears the whole line, and Tab
+  enters spaces up to the next stop using the current insert mode.
+  Enter submits the line and leaves the cursor at its end.
 - **After Enter.** The cursor goes to the start of the next line, or stays
   after the line with `INPUT;` / `LINE INPUT;`.
 - **Fields.** `INPUT` splits the line at its commas. A quoted field keeps what
@@ -36,6 +44,10 @@ in `COMPATIBILITY.md`)
 - **Keys.** The keys come from the keyboard of REQ-0002 (in WFC, the console
   or the standard input, REQ-0004); when the standard input ends before the
   line does, error 62 (Input past end of file).
+
+The initial overwrite mode, eight-column tab stops, space-delimited words
+and behavior when input scrolls beyond the viewport await a DOS probe.
+Ctrl+T and Ctrl+Break are host actions outside the line editor.
 
 ## Verification
 

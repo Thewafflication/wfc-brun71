@@ -4,8 +4,9 @@
 ## Current compatibility status
 
 Version 0.7.1. Text screen, input, keyboard, printing, sound and WFC text-mode
-forms have implementations. The compatibility record says no rule has been
-checked against BRUN71 under DOS. Graphics and the PDS UI Toolbox are later
+forms have implementations. The input editor now supports navigation,
+insert and overwrite, deletion, and tabbing using the BASIC 7.1 manual.
+The DOS reference comparison remains open. Graphics and the PDS UI Toolbox are later
 scope; this track is outside WFC VB6 1.0.
 
 See the [completion plan](COMPLETION-PLAN.md) for milestones, increments,

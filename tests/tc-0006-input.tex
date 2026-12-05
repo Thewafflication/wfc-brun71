@@ -10,7 +10,8 @@
 \def\TCID{TC-0006}
 \def\TCTitle{INPUT line editor and fields}
 \def\TCPurpose{Verify the line editor of INPUT and LINE INPUT (typing,
-Backspace, Esc, Enter, wrapping, the 255-character limit), how INPUT splits
+cursor movement, insertion, overwriting, deletion, tabs, scroll and the
+255-character limit), how INPUT splits
 its line into fields and which fields are numbers.}
 \def\TCPriority{\TCPriorityHigh}
 
@@ -26,10 +27,12 @@ classes and boundary values of fields and numbers.}
 \def\TCEnvironment{Any supported target; no console is used. CTest runs the
 program with a 60 second timeout.}
 \def\TCAssumptions{The editing keys and field rules of REQ-0005, not taken
-from BRUN71 itself.}
+from a live BRUN71 run. The INPUT chapter of the Microsoft BASIC 7.1
+Language Reference specifies the supported editing keys.}
 
 \def\TCInputData{Key sequences (characters, Backspace, Esc, Tab, an extended
-key, Enter) typed at row 3 column 5 and at the end of row 2; 300 characters;
+key, Enter) typed at row 3 column 5, near the viewport bottom and on the
+reserved bottom row; 300 characters;
 INPUT lines with blanks, quotes and commas; numeric fields in decimal,
 exponent, hexadecimal and octal spellings and invalid ones.}
 \def\TCInitialState{A new 80 by 25 screen.}
@@ -38,7 +41,8 @@ exponent, hexadecimal and octal spellings and invalid ones.}
   \item Run \texttt{brun71\_input\_test} (CTest \texttt{TC-0006-input}, in
     WFC \texttt{wfc-brun71-TC-0006-input}).
   \item Check the text kept, the cells shown and the cursor after each key.
-  \item Check Backspace across a wrapped line and the length limit.
+  \item Check Backspace across a wrap, edits after scrolling, cursor
+    placement across the reserved row, and overwriting at the length limit.
   \item Check the fields of each line and the value of each numeric field.
 \end{enumerate}}
 \def\TCExpectedResult{The program exits with status 0 and prints

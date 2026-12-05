@@ -6,9 +6,9 @@
 //
 // The statement prints its prompt (INPUT adds "? " after a prompt followed by
 // a semicolon, or alone), then the user types a line: the characters show at
-// the cursor, Backspace takes the last one back, Esc the whole line, and
-// Enter ends it. INPUT then splits the line at its commas; when the number of
-// fields or a number is wrong it prints "Redo from start" and asks again.
+// the cursor, editing keys move it or change the line, and Enter ends it. INPUT
+// then splits the line at its commas; when the number of fields or a number is
+// wrong it prints "Redo from start" and asks again.
 #pragma once
 
 #include <cstddef>
@@ -31,21 +31,36 @@ public:
     // The longest line a user can type; further characters are refused.
     static constexpr std::size_t kLimit = 255;
 
-    explicit LineEditor(TextScreen& screen) : screen_(screen) {}
+    explicit LineEditor(TextScreen& screen);
 
-    // Takes one key. A character from 32 up is typed; Backspace (8) erases
-    // the last one, Esc (27) the whole line; other keys are ignored. Returns
-    // true at Enter (13), which ends the line and moves nothing.
+    // Takes one key. Enter returns true and leaves the cursor after the line.
+    // The host decides whether to move to the next line.
     bool key(Key key);
 
     // The bytes typed (code page 437).
     const std::string& text() const noexcept { return text_; }
 
 private:
-    void erase_last();
+    struct Position {
+        int row;
+        int column;
+    };
+
+    Position position(std::size_t offset) const;
+    bool visible(int row) const;
+    void move_to(std::size_t offset);
+    void redraw(std::size_t from, std::size_t old_size);
+    void type(char character);
+    void erase(std::size_t from, std::size_t count);
+    void edit(std::uint8_t scan_code);
 
     TextScreen& screen_;
     std::string text_;
+    int origin_row_;
+    int origin_column_;
+    bool starts_on_soft_key_row_;
+    std::size_t cursor_ = 0;
+    bool insert_ = false;
 };
 
 // One field of an INPUT line.

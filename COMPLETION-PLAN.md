@@ -50,8 +50,9 @@ variance; the milestone status and remaining work are recorded.
 
 ### M3: Text-mode completion
 
-- [ ] **M3.1** Implement cursor, insert and delete behavior in the input
-  editor as probes require.
+- [ ] **M3.1** Validate cursor, insert and delete behavior against DOS.
+  The documented editing keys are implemented and checked by TC-0006.
+  Initial mode, tab and word boundaries, and clipped input need a probe.
 - [ ] **M3.2** Close native and interpreter key-trap and procedure-level
   checks.
 - [ ] **M3.3** Address background PLAY and confirmed error and default-type

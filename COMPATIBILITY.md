@@ -23,7 +23,7 @@ manuals do not say.
 | `CSRLIN`, `POS(0)` | done, in WFC | |
 | `SCREEN(row, col [, flag])` | done, in WFC | with its parentheses; `Screen` alone is the VB6 object |
 | `INKEY$` | done, in WFC | from the console, or the standard input when the output is redirected |
-| `INPUT`, `LINE INPUT` | done, in WFC | the line editor: characters, Backspace, Esc, Enter |
+| `INPUT`, `LINE INPUT` | done, in WFC | cursor movement, insert/overwrite, deletion, tab and submission |
 | `INPUT$(n)` | done, in WFC | from the keyboard; `INPUT$(n, #f)` reads a file as in VB6 |
 | `PRINT USING`, `PRINT #n, USING` | done, in WFC | |
 | `WRITE` to the screen | done, in WFC | |
@@ -52,7 +52,8 @@ manuals do not say.
 | `LOCATE , , , start` sets `stop` to `start` | documented |
 | The grey cursor keys give the same codes as the keypad ones | assumed (the BIOS gives `E0h` prefixes; `INKEY$` reports `CHR$(0)`) |
 | `INPUT` adds "? " after a prompt followed by `;` and when there is no prompt, none after a prompt followed by `,`; `LINE INPUT` never adds it | documented |
-| The INPUT line editor takes characters from 32 up, at most 255; Backspace erases the last one (also across a wrapped line), Esc the whole line; the cursor keys, Tab and the other control keys do nothing | assumed (BRUN71 also edits with the cursor keys, Ins and Del) |
+| INPUT cursor movement, insert toggle, Tab, Backspace, Delete, Ctrl+End and Esc | documented in the Microsoft BASIC 7.1 Language Reference, INPUT statement |
+| INPUT starts in overwrite mode, uses eight-column stops and treats spaces as word boundaries. Scrolled-off input remains in the edit buffer | implementation assumptions pending a DOS probe |
 | `INPUT` asks again ("Redo from start" on a line of its own) when the number of fields is wrong, a numeric field is not a number or is out of the variable's range, a numeric field is quoted, or text follows a closing quote | documented ("Redo from start"); assumed (which cases) |
 | An empty `INPUT` line gives every variable 0 or "" | assumed |
 | Unquoted INPUT fields lose their surrounding blanks; quoted ones keep everything between the quotes; `LINE INPUT` keeps the whole line | documented |
