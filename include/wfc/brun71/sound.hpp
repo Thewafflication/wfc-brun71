@@ -14,6 +14,7 @@
 // and MB foreground and background (played the same). Blanks are ignored.
 #pragma once
 
+#include <cstddef>
 #include <string_view>
 #include <vector>
 
@@ -44,8 +45,8 @@ public:
     int tempo() const noexcept { return tempo_; }
 
 private:
-    void note(std::vector<Tone>& tones, int number, int length, int dots,
-              bool rest) const;
+    void note(std::vector<Tone>& tones, int number, int length,
+              std::size_t dots, bool rest) const;
 
     int octave_ = 4;
     int length_ = 4;

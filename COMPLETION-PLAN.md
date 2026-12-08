@@ -23,10 +23,11 @@ change with requirements, tests and evidence updated together.
 
 ### M1: Scope and baseline
 
-- [ ] **M1.1** Separate text-mode completion from graphics and the PDS UI
+- [x] **M1.1** Separate text-mode completion from graphics and the PDS UI
   Toolbox.
-- [ ] **M1.2** Inventory implemented rules, requirements, tests and host
-  differences.
+- [x] **M1.2** Inventory implemented rules, requirements, tests and host
+  differences in the [compatibility record](COMPATIBILITY.md) and the
+  [M1 evidence inventory](M1-EVIDENCE.md).
 - [ ] **M1.3** Record an owner decision for each expansion and its acceptance
   boundary.
 

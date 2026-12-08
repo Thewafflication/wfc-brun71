@@ -38,6 +38,8 @@ with each command, upper and lower case, blanks; refused strings.}
   \item Compare the tones (frequency and milliseconds) of each SOUND and
     music string with the expected ones.
   \item Check the octave, length and tempo kept after each string.
+  \item Check that an extended note keeps nonnegative tone and rest
+    durations and that an unrepresentable duration raises error 5.
   \item Check that the refused arguments and strings raise error 5.
 \end{enumerate}}
 \def\TCExpectedResult{The program exits with status 0 and prints

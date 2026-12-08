@@ -100,6 +100,8 @@ manuals do not say.
   allow.
 - `MB` (music in the background) plays in the foreground, like `MF`; the
   program waits for the music.
+- A dotted PLAY duration outside the library's millisecond range raises
+  error 5. The DOS reference limit remains unmeasured.
 - A VB6 `Beep` in a program that has not started the text screen stays
   silent, as before.
 - A variable without a type suffix or `DEF` type is a Variant in WFC, not a

@@ -3,6 +3,8 @@
 
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <limits>
 #include <optional>
 
 #include "wfc/brun71/error.hpp"
@@ -79,8 +81,8 @@ public:
         }
         return static_cast<int>(value);
     }
-    int dots() {
-        int count = 0;
+    std::size_t dots() {
+        std::size_t count = 0;
         while (accept('.')) {
             ++count;
         }
@@ -114,12 +116,15 @@ Tone sound_tone(const double frequency, const double duration) {
 }
 
 void MusicPlayer::note(std::vector<Tone>& tones, const int number,
-                       const int length, const int dots,
+                       const int length, const std::size_t dots,
                        const bool rest) const {
     // A whole note is four beats of 60000 / tempo milliseconds.
     double time = 240000.0 / (tempo_ * static_cast<double>(length));
-    for (int i = 0; i < dots; ++i) {
+    for (std::size_t i = 0; i < dots; ++i) {
         time *= 1.5;
+        if (time > static_cast<double>(std::numeric_limits<int>::max())) {
+            refuse();
+        }
     }
     const int total = static_cast<int>(std::lround(time));
     if (rest || number == 0) {
@@ -128,7 +133,8 @@ void MusicPlayer::note(std::vector<Tone>& tones, const int number,
     }
     // N46 is the A above middle C, 440 Hz.
     const double frequency = 440.0 * std::pow(2.0, (number - 46) / 12.0);
-    const int sounding = total * style_ / 8;
+    const int sounding =
+        static_cast<int>(static_cast<std::int64_t>(total) * style_ / 8);
     tones.push_back(Tone{static_cast<int>(std::lround(frequency)), sounding});
     if (total > sounding) {
         tones.push_back(Tone{0, total - sounding});
@@ -158,7 +164,7 @@ std::vector<Tone> MusicPlayer::play(const std::string_view music) {
                 if (length && (*length < 1 || *length > 64)) {
                     refuse();
                 }
-                const int dots = reader.dots();
+                const auto dots = reader.dots();
                 if (number < 1 || number > 84) {
                     refuse();
                 }

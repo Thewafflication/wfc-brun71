@@ -1,4 +1,5 @@
 // TC-0008: SOUND and PLAY (tests/tc-0008-sound.tex).
+#include <string>
 #include <vector>
 
 #include "check.hpp"
@@ -35,6 +36,8 @@ void notes() {
     CHECK(player.play("N46") == (Tones{{440, 437}, {0, 63}}));
     CHECK(player.play("") == Tones{});
     CHECK(player.play("  ") == Tones{});
+    CHECK(player.play("C" + std::string(34, '.')) ==
+          (Tones{{523, 424698635}, {0, 60671234}}));
 }
 
 void state() {
@@ -64,6 +67,8 @@ void errors() {
     CHECK_ERROR(5, player.play("X"));
     CHECK_ERROR(5, player.play("MX"));
     CHECK_ERROR(5, player.play("O0 C-"));
+    CHECK_ERROR(5, player.play("N46" + std::string(38, '.')));
+    CHECK_ERROR(5, player.play("P4" + std::string(100, '.')));
 }
 
 }  // namespace
