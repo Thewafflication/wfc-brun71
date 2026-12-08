@@ -121,3 +121,10 @@ manuals do not say.
 - A console has no border: `COLOR , , border` is kept but not shown.
 - The console may refuse a size (a window smaller than 80 by 25); the cells are
   written anyway and the console clips them.
+
+## Long PRINT USING fields
+
+TC-0007 checks that a numeric field with hundreds of decimal positions
+produces the requested digits without reading beyond the formatting buffer.
+These cases verify the WFC formatter. The maximum field length of the DOS
+reference still needs a probe.

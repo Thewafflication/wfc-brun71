@@ -109,8 +109,21 @@ std::string fixed(double value, const int decimals) {
     char buffer[400];
     const int length =
         std::snprintf(buffer, sizeof buffer, "%.*f", decimals, value);
-    return std::string(buffer,
-                       length > 0 ? static_cast<std::size_t>(length) : 0U);
+    if (length <= 0) {
+        return {};
+    }
+    const auto size = static_cast<std::size_t>(length);
+    if (size < sizeof buffer) {
+        return std::string(buffer, size);
+    }
+    std::string result(size + 1, '\0');
+    const int written =
+        std::snprintf(result.data(), result.size(), "%.*f", decimals, value);
+    if (written != length) {
+        return {};
+    }
+    result.resize(size);
+    return result;
 }
 
 std::string group_thousands(const std::string& digits) {

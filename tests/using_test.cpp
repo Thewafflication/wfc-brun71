@@ -26,6 +26,10 @@ void digits() {
     CHECK(with("##", {123.0}) == "%123");
     CHECK(with("#,###.##", {1234.5}) == "1,234.50");
     CHECK(with("##,###", {1234567.0}) == "%1,234,567");
+    CHECK(with("#." + std::string(512, '#'), {0.5}) ==
+          "0.5" + std::string(511, '0'));
+    CHECK(with("##." + std::string(512, '#'), {-12.0}) ==
+          "%-12." + std::string(512, '0'));
 }
 
 void signs_and_fills() {
